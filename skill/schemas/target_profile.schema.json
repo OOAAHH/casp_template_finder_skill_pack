@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TargetProfile",
+  "type": "object",
+  "required": ["target_id", "sequence_type", "sequence_length", "raw_name", "raw_organism", "method", "sequence"],
+  "properties": {
+    "target_id": {"type": "string"},
+    "sequence_type": {"type": "string", "enum": ["RNA", "DNA", "protein", "hybrid", "complex", "unknown"]},
+    "sequence_length": {"type": "integer", "minimum": 1},
+    "raw_name": {"type": "string"},
+    "raw_organism": {"type": "string"},
+    "normalized_organism": {"type": ["string", "null"]},
+    "construct_type": {"type": ["string", "null"]},
+    "method": {"type": "string"},
+    "additional_information": {"type": ["string", "null"]},
+    "sequence": {"type": "string"},
+    "weak_signals": {"type": "array", "items": {"type": "string"}},
+    "paired_targets": {"type": "array", "items": {"type": "string"}}
+  }
+}

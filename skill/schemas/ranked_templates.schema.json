@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RankedTemplates",
+  "type": "object",
+  "required": ["target_id", "ranked_templates"],
+  "properties": {
+    "target_id": {"type": "string"},
+    "ranked_templates": {
+      "type": "array",
+      "items": {"$ref": "template_candidate.schema.json"}
+    },
+    "rejected_candidates": {"type": "array", "items": {"type": "object"}},
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "recommended_modeling_strategy": {"type": "array", "items": {"type": "string"}}
+  }
+}

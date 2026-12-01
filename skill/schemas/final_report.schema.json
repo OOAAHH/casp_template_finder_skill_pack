@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinalReport",
+  "type": "object",
+  "required": ["target_id", "core_conclusion", "ranked_templates", "modeling_strategy", "references"],
+  "properties": {
+    "target_id": {"type": "string"},
+    "core_conclusion": {"type": "string"},
+    "target_metadata": {"type": "object"},
+    "weak_signals": {"type": "array", "items": {"type": "string"}},
+    "paired_or_alt_relation": {"type": ["object", "null"]},
+    "ranked_templates": {"type": "array", "items": {"type": "object"}},
+    "literature_evidence": {"type": "array", "items": {"type": "object"}},
+    "constraints": {"type": "array", "items": {"type": "object"}},
+    "biological_rationale": {"type": ["object", "null"]},
+    "modeling_strategy": {"type": "array", "items": {"type": "string"}},
+    "negative_findings": {"type": "array", "items": {"type": "string"}},
+    "references": {"type": "array", "items": {"type": "object"}}
+  }
+}

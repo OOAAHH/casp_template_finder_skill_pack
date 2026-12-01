@@ -1,0 +1,13 @@
+target_id: RXXXX
+sequence_type: RNA
+sequence_length: 0
+raw_name: ""
+raw_organism: ""
+normalized_organism: null
+construct_type: null
+method: ""
+additional_information: null
+sequence: |
+  
+weak_signals: []
+paired_targets: []

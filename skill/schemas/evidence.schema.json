@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceItem",
+  "type": "object",
+  "required": ["evidence_id", "target_id", "type", "source", "claim", "evidence_strength"],
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "target_id": {"type": "string"},
+    "type": {
+      "type": "string",
+      "enum": ["casp_metadata", "structure_database", "sequence_alignment", "literature", "figure", "supplement", "biological_rationale", "negative_finding", "inference"]
+    },
+    "source": {"type": "string"},
+    "source_url": {"type": ["string", "null"]},
+    "claim": {"type": "string"},
+    "evidence_strength": {
+      "type": "string",
+      "enum": ["direct_evidence", "derived_inference", "hypothesis", "negative_finding"]
+    },
+    "retrieved_at": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]}
+  }
+}

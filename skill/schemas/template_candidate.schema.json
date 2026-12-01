@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TemplateCandidate",
+  "type": "object",
+  "required": ["template_id", "source", "tier", "confidence", "template_role", "recommended_use"],
+  "properties": {
+    "template_id": {"type": "string"},
+    "source": {"type": "string"},
+    "tier": {"type": ["integer", "string"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "template_role": {
+      "type": "string",
+      "enum": ["global_scaffold_template", "state_auxiliary_template", "local_motif_template", "catalytic_core_template", "protein_or_RNP_auxiliary", "remote_mechanistic_analog", "reject"]
+    },
+    "molecule_class": {"type": ["string", "null"]},
+    "organism": {"type": ["string", "null"]},
+    "state": {"type": ["string", "null"]},
+    "method": {"type": ["string", "null"]},
+    "resolution": {"type": ["string", "null"]},
+    "chain_match": {"type": ["object", "null"]},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "caveats": {"type": "array", "items": {"type": "string"}},
+    "recommended_use": {"type": "string"}
+  }
+}

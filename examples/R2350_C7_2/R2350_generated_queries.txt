@@ -1,0 +1,21 @@
+R2350
+Tetrahymena Ribozyme C7.2 mutant RNA
+Modified from Tetrahymena thermophila natural variant
+Tetrahymena thermophila
+Tetrahymena Ribozyme C7.2 mutant RNA 389
+Tetrahymena thermophila Tetrahymena Ribozyme C7.2 mutant RNA
+GGAGGGAAAAGUUAUCAGGCAUGCACCUGGUAGCUAGUCUUUAAACCAAUAGAUUGCAUCGGUUUAAAAGGCAAGACCGU
+AGCUAGCGGAUGAAGUGAUGCAACACUGGAGCCGCUGGGAACUAAUUUGUAUGCGAAAGUAUAUUGAUUAGUUUUGGAGU
+Tetrahymena Ribozyme C7.2 mutant RNA mutant
+Tetrahymena thermophila mutant
+Tetrahymena Ribozyme C7.2 mutant RNA variant
+Tetrahymena thermophila variant
+Tetrahymena Ribozyme C7.2 mutant RNA modified
+Tetrahymena thermophila modified
+C7.2
+C7.2 Tetrahymena thermophila
+C7.2 Tetrahymena Ribozyme C7.2 mutant RNA
+C7.2 tetraloop receptor
+C7.2 chemical mapping
+C7.2 Rosetta SWA
+C7.2 supplementary

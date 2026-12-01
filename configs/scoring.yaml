@@ -1,0 +1,25 @@
+weights:
+  sequence_chain_length_match: 25
+  organism_or_construct_match: 15
+  state_match: 25
+  molecule_family_match: 15
+  literature_directness: 10
+  secondary_or_local_constraints: 5
+  structure_quality: 5
+
+tiers:
+  tier_0:
+    min_confidence: 0.90
+    description: exact or near-exact template
+  tier_1:
+    min_confidence: 0.75
+    description: strong same-system template or state auxiliary
+  tier_2:
+    min_confidence: 0.50
+    description: local motif, same subtype, or useful domain template
+  tier_3:
+    min_confidence: 0.25
+    description: remote mechanistic analog
+  reject:
+    max_confidence: 0.24
+    description: not useful or misleading

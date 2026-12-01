@@ -1,0 +1,16 @@
+target_id: R2350
+sequence_type: RNA
+sequence_length: 389
+raw_name: Tetrahymena Ribozyme C7.2 mutant RNA
+raw_organism: Modified from Tetrahymena thermophila natural variant
+normalized_organism: Tetrahymena thermophila
+construct_type: C7.2 mutant RNA
+method: EM
+additional_information: null
+sequence: |
+  GGAGGGAAAAGUUAUCAGGCAUGCACCUGGUAGCUAGUCUUUAAACCAAUAGAUUGCAUCGGUUUAAAAGGCAAGACCGUCAAAUUGCGGGAAAGGGGUCAACAGCCGUUCAGUACCAAGUCUCAGGGGAAACUUUGAGAUGGCCUUGCAAAGGGUAUGGUAAUAAGCUGACGGACAUGGUCCUAACCACGCAGCCAAGUCCUGUACUCAACAGAUCUUCUGUUGAGAUGGAUGCAGUUCACAGACUAAAUGUCGGUCGGGGAAGAUGUAUUCUUCUCAUAAGAUAUAGUCGGACCUCUCCUUAAUGGGAGCUAGCGGAUGAAGUGAUGCAACACUGGAGCCGCUGGGAACUAAUUUGUAUGCGAAAGUAUAUUGAUUAGUUUUGGAGU
+weak_signals:
+  - local motif label: C7.2
+  - engineered/modified construct
+  - method: EM
+  - sequence length close to 7EZ0 but +2 nt local difference
