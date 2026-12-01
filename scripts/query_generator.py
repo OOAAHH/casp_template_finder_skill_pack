@@ -4,15 +4,16 @@
 Usage:
   python scripts/query_generator.py examples/R2350_C7_2/R2350_target.yaml
 
-This is intentionally lightweight and dependency-free except PyYAML if available.
+This generates queries only; it does not perform searches. Validate input first.
 """
+import json
 import re
 import sys
 from pathlib import Path
 
 try:
     import yaml
-except Exception:
+except ImportError:
     yaml = None
 
 STATE_WORDS = [
@@ -24,14 +25,16 @@ LOCAL_LABEL_RE = re.compile(r"\b[A-Z][0-9]+(?:\.[0-9]+)?\b|R\([A-Z][0-9]+(?:\.[0
 
 
 def load_target(path: Path) -> dict:
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".json":
+        return json.loads(text)
     if yaml is None:
-        raise RuntimeError("PyYAML not installed. Install pyyaml or provide JSON support.")
+        raise RuntimeError("PyYAML not installed. Install requirements.txt or use JSON input.")
     return yaml.safe_load(text)
 
 
 def clean_seq(seq: str) -> str:
-    return "".join(c for c in seq.upper() if c in "ACGUTN")
+    return "".join(seq.upper().split())
 
 
 def generate_queries(t: dict) -> list[str]:
@@ -52,6 +55,9 @@ def generate_queries(t: dict) -> list[str]:
     for q in [target_id, raw_name, raw_org, norm_org, f"{raw_name} {length}", f"{norm_org} {raw_name}", prefix, suffix]:
         if q and q not in queries:
             queries.append(q)
+
+    for paired_id in t.get("paired_targets", []) or []:
+        queries.extend([paired_id, f"{target_id} {paired_id}"])
 
     for word in STATE_WORDS:
         if word.lower() in raw_name.lower() or word.lower() in raw_org.lower():

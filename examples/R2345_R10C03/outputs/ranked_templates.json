@@ -1,0 +1,15 @@
+{
+  "target_id": "R2345",
+  "ranked_templates": [],
+  "rejected_candidates": [],
+  "uncertainties": [
+    "Source-family connection and function remain hypotheses.",
+    "A shared library constant does not establish identity or homology.",
+    "No live search or structure validation was run in this replay."
+  ],
+  "recommended_modeling_strategy": [
+    "Use sequence-led modeling until direct structural evidence is found.",
+    "Do not transfer C2/C4/C20/C71 folds or cofactor constraints from shared constants alone.",
+    "Resolve full-sequence and construct provenance before assigning a template."
+  ]
+}

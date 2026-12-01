@@ -1,0 +1,76 @@
+{
+  "target_id": "R2350",
+  "ranked_templates": [
+    {
+      "template_id": "7EZ0",
+      "source": "RCSB",
+      "tier": 0,
+      "confidence": 0.92,
+      "template_role": "global_scaffold_template",
+      "molecule_class": "RNA ribozyme",
+      "organism": "Tetrahymena thermophila",
+      "state": "apo L-21 ScaI",
+      "method": "EM",
+      "resolution": "3.14 A",
+      "evidence": [
+        "same Tetrahymena ribozyme scaffold",
+        "near-exact chain length",
+        "appropriate global scaffold"
+      ],
+      "caveats": [
+        "C7.2 local receptor must be remodeled"
+      ],
+      "recommended_use": "global scaffold"
+    },
+    {
+      "template_id": "7EZ2",
+      "source": "RCSB",
+      "tier": 1,
+      "confidence": 0.82,
+      "template_role": "state_auxiliary_template",
+      "molecule_class": "RNA ribozyme with substrate chains",
+      "organism": "Tetrahymena thermophila",
+      "state": "holo L-16 ScaI",
+      "method": "EM",
+      "resolution": "3.05 A",
+      "evidence": [
+        "same scaffold",
+        "substrate-bound/holo state"
+      ],
+      "caveats": [
+        "different construct and chain composition"
+      ],
+      "recommended_use": "state auxiliary for substrate/IGS/P1-P10 context"
+    },
+    {
+      "template_id": "7XD6",
+      "source": "RCSB",
+      "tier": 2,
+      "confidence": 0.65,
+      "template_role": "state_auxiliary_template",
+      "molecule_class": "Tetrahymena group I intron with exons",
+      "organism": "Tetrahymena thermophila",
+      "state": "Tet-S2, pseudoknotted 4-way junction, exon-containing",
+      "method": "EM",
+      "resolution": "2.84 A",
+      "evidence": [
+        "same organism/family",
+        "useful state-specific reference"
+      ],
+      "caveats": [
+        "wild-type, no C7.2 mutation",
+        "different length and exon composition"
+      ],
+      "recommended_use": "state auxiliary only"
+    }
+  ],
+  "rejected_candidates": [],
+  "uncertainties": [
+    "Saved rankings have not been rechecked against live databases.",
+    "Local C7.2 geometry cannot be copied from the wild-type scaffold."
+  ],
+  "recommended_modeling_strategy": [
+    "Use 7EZ0 as global scaffold, with separate C7.2 remodeling.",
+    "Use 7EZ2 and 7XD6 only for state-specific context."
+  ]
+}

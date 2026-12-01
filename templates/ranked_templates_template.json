@@ -1,23 +1,6 @@
 {
   "target_id": "RXXXX",
-  "ranked_templates": [
-    {
-      "template_id": "",
-      "source": "RCSB",
-      "tier": 0,
-      "confidence": 0.0,
-      "template_role": "global_scaffold_template",
-      "molecule_class": "",
-      "organism": "",
-      "state": "",
-      "method": "",
-      "resolution": "",
-      "chain_match": {},
-      "evidence": [],
-      "caveats": [],
-      "recommended_use": ""
-    }
-  ],
+  "ranked_templates": [],
   "rejected_candidates": [],
   "uncertainties": [],
   "recommended_modeling_strategy": []

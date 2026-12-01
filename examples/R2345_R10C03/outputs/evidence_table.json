@@ -1,0 +1,46 @@
+[
+  {
+    "evidence_id": "R2345-E1",
+    "target_id": "R2345",
+    "type": "casp_metadata",
+    "source": "Saved R2345 sequence-function context report, 2026-05-23",
+    "source_url": "https://github.com/OOAAHH/casp_target_maigret/blob/main/R2345/r10c03_sweeney_muller_function_context/sequence_function_context_report.md",
+    "claim": "Saved metadata records R10C03 as an in vitro selected 64-residue RNA, method EM.",
+    "evidence_strength": "direct_evidence",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  },
+  {
+    "evidence_id": "R2345-E2",
+    "target_id": "R2345",
+    "type": "sequence_alignment",
+    "source": "Saved R2345 construct mapping",
+    "source_url": "https://github.com/OOAAHH/casp_target_maigret/blob/main/R2345/sequence_expansion_2022_2025/r2345_construct_mapping.md",
+    "claim": "The saved comparison identifies a shared 5-prime constant with C2/C4/C20/C71; it does not establish full-sequence identity.",
+    "evidence_strength": "derived_inference",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  },
+  {
+    "evidence_id": "R2345-E3",
+    "target_id": "R2345",
+    "type": "inference",
+    "source": "Saved sequence-function report discussing Sweeney et al., Chemical Science 2023, DOI 10.1039/D3SC03540A",
+    "source_url": "https://github.com/OOAAHH/casp_target_maigret/blob/main/R2345/r10c03_sweeney_muller_function_context/sequence_function_context_report.md",
+    "claim": "Self-triphosphorylation/cTmp is a functional-context hypothesis conditional on the source-family connection.",
+    "evidence_strength": "hypothesis",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  },
+  {
+    "evidence_id": "R2345-E4",
+    "target_id": "R2345",
+    "type": "negative_finding",
+    "source": "Saved sequence-function context report",
+    "source_url": "https://github.com/OOAAHH/casp_target_maigret/blob/main/R2345/r10c03_sweeney_muller_function_context/sequence_function_context_report.md",
+    "claim": "No direct source in the saved report links the R10C03 label or full R2345 sequence to the proposed paper family; no validated structural template is supplied in this replay.",
+    "evidence_strength": "negative_finding",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  }
+]

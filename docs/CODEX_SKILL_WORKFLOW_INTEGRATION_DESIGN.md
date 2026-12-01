@@ -1,5 +1,7 @@
 # CASP Template Finder Codex Skill 工作流整合设计
 
+> 2026-12-01 交付更新：当前入口与运行规则以根目录 `SKILL.md` 和 `README.md` 为准。本次仅补齐单代理入口、辅助脚本、格式校验和两类离线样例；下文保留历史整合方案，未声明所有未来阶段已实现。Maigret 为未附带的可选组件。
+
 ## 1. 设计目标与非目标
 
 本文是 `casp_template_finder_skill_pack` 的整合设计文档，目标是把网页端形成的 CASP target 模板发现经验、当前 Maigret CASP target 线索生成能力，以及 R2345/R10C03 的长链证据追踪案例，整合为一个可由 Codex 执行的 skill 工作流。
@@ -8,7 +10,7 @@
 
 ### 目标
 
-- 将 `skill/SKILL.md`、checklists、schemas、examples、templates 和 prototype scripts 组织成一条可执行的 Codex skill 工作流。
+- 将 `SKILL.md`、checklists、schemas、examples、templates 和 prototype scripts 组织成一条可执行的 Codex skill 工作流。
 - 明确 Maigret 在该工作流中的角色：只负责公共线索和 query pack 生成，不直接给出模板或同源结论。
 - 将 R2345/R10C03 纳入回归案例，作为「弱模板 / 负结果 / 功能上下文 / 禁止过度确认」的代表样例。
 - 让后续实现者可以按本文修改 skill 文件、补充输出模板、增加验证用例，而不需要重新判断总体架构。
@@ -36,7 +38,7 @@
 
 权威入口：
 
-- `skill/SKILL.md`
+- `SKILL.md`
 - `docs/CHECKLIST_FULL.md`
 - `skill/checklists/*.md`
 - `skill/prompts/*.md`
@@ -407,13 +409,13 @@ Maigret 产物进入 `evidence_table.json` 时应使用以下分类：
 
 修改目标：
 
-- 更新 `skill/SKILL.md`，加入「单体优先」默认执行模型。
+- 更新 `SKILL.md`，加入「单体优先」默认执行模型。
 - 将 multi-agent prompts 标记为 optional full mode。
 - 在 hard rules 中加入 Maigret lead 不得直接升级为 template 的边界。
 
 验收：
 
-- 新读者只看 `skill/SKILL.md` 就能知道默认执行顺序和输出契约。
+- 新读者只看 `SKILL.md` 就能知道默认执行顺序和输出契约。
 - 不需要先理解 Maigret 项目历史也能执行一个 target。
 
 ### Phase 2：补充 R2345 回归样例

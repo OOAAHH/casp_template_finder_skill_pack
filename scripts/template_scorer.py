@@ -1,24 +1,16 @@
 #!/usr/bin/env python3
-"""Prototype template scorer.
+"""Display a supplied template ranking, sorted by confidence.
 
 Input is a JSON file with candidate entries. This script prints a compact ranking.
-The intended production version should compute evidence-derived scores.
+Preserves the supplied tier and role; does not score or verify evidence.
 """
 import json
 import sys
 from pathlib import Path
 
 
-def tier_label(conf: float) -> str:
-    if conf >= 0.90:
-        return "Tier 0"
-    if conf >= 0.75:
-        return "Tier 1"
-    if conf >= 0.50:
-        return "Tier 2"
-    if conf >= 0.25:
-        return "Tier 3"
-    return "Reject"
+def tier_label(tier) -> str:
+    return f"Tier {tier}" if isinstance(tier, int) else str(tier)
 
 
 if __name__ == "__main__":
@@ -33,4 +25,4 @@ if __name__ == "__main__":
     print("|---:|---|---|---:|---|---|")
     for i, c in enumerate(candidates, 1):
         conf = float(c.get("confidence", 0))
-        print(f"| {i} | {c.get('template_id','')} | {tier_label(conf)} | {conf:.2f} | {c.get('template_role','')} | {c.get('recommended_use','')} |")
+        print(f"| {i} | {c.get('template_id','')} | {tier_label(c.get('tier', 'unassigned'))} | {conf:.2f} | {c.get('template_role','')} | {c.get('recommended_use','')} |")

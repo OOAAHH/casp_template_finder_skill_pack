@@ -1,0 +1,14 @@
+{
+  "target_id": "R2345",
+  "sequence_type": "RNA",
+  "sequence_length": 64,
+  "raw_name": "R10C03",
+  "raw_organism": "in vitro selected",
+  "method": "EM",
+  "sequence": "GAGACCGACAUGUCUACCAGUAUGGGGAUCUCAUGACGGUUCGAAAGAACCUAGAGUUGACAUC",
+  "weak_signals": [
+    "Shared 5-prime library constant with C2/C4/C20/C71",
+    "Clone label R10C03; identity not established"
+  ],
+  "paired_targets": []
+}

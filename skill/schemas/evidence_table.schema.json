@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceTable",
+  "type": "array",
+  "items": {"$ref": "evidence.schema.json"}
+}

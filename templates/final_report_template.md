@@ -1,5 +1,8 @@
 # CASP Target Template Report: {{target_id}}
 
+Mode: {{live_investigation_or_offline_replay}}
+Unperformed checks / limitations: {{limitations}}
+
 ## 1. Core conclusion
 
 {{core_conclusion}}
@@ -28,7 +31,7 @@
 
 | Tier | Template | Role | Why | Caveat |
 |---|---|---|---|---|
-| 0 | {{template}} | {{role}} | {{why}} | {{caveat}} |
+{{supported_template_rows_or_explicit_no_template_result}}
 
 ## 6. Literature and figure evidence
 

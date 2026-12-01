@@ -1,25 +1,28 @@
 {
   "package": "casp_template_finder_skill_pack",
-  "version": "0.1",
+  "version": "0.2",
   "created_for": "CASP target auxiliary information and template discovery workflow",
-  "main_skill": "skill/SKILL.md",
+  "main_skill": "SKILL.md",
   "framework_design": "framework/FRAMEWORK_DESIGN.md",
   "full_checklist": "docs/CHECKLIST_FULL.md",
   "examples": [
     "examples/R2334_TaitIntron/R2334_summary.md",
     "examples/R2336_Pli_precat/R2336_summary.md",
     "examples/R2337s0_Pli_postcat/R2337s0_summary.md",
-    "examples/R2350_C7_2/R2350_summary.md"
+    "examples/R2350_C7_2/R2350_summary.md",
+    "examples/R2345_R10C03/outputs/final_report.md"
   ],
   "schemas": [
     "skill/schemas/target_profile.schema.json",
     "skill/schemas/evidence.schema.json",
+    "skill/schemas/evidence_table.schema.json",
     "skill/schemas/template_candidate.schema.json",
     "skill/schemas/ranked_templates.schema.json",
     "skill/schemas/final_report.schema.json"
   ],
   "prototype_scripts": [
     "scripts/query_generator.py",
-    "scripts/template_scorer.py"
+    "scripts/template_scorer.py",
+    "scripts/validate_artifacts.py"
   ]
 }

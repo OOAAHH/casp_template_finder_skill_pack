@@ -1,95 +1,67 @@
-# CASP Target Template Finder Skill Pack
+# CASP Template Finder Skill Pack
 
-这是一个用于 **CASP target 辅助信息检索 / 模板发现 / 结构预测约束整理** 的框架与 Skill 文件包。它把我们在 R2334、R2336、R2337s0、R2350 案例中形成的方法论整理成可分发给 Codex agent 的工作规程。
+用于 CASP target 的公开科学信息检索、模板发现和建模约束整理，重点支持 RNA 与 RNA/protein complexes。交付形式是 **Agent Skill + 三个本地辅助脚本**；检索和证据判断由具备联网能力的 agent 执行。
 
-## 核心目标
+## 安装与使用
 
-输入一个 CASP target 的 FASTA 与元数据，系统性寻找：
-
-- 公开 PDB / EMDB / RCSB 模板
-- 直接或近缘文献
-- 二级结构图、supplement、chemical probing、局部 motif 模型
-- alt target / alt loc / paired target 关系
-- 异常拼写、状态名、chain length、target name 里的弱信号
-- 生物学动机：为什么做这个突变、为什么这个状态值得建模
-
-输出：
-
-- `target_profile.json`
-- `ranked_templates.json`
-- `modeling_constraints.md`
-- `final_report.md` / 可选 `.docx`
-
-## 设计原则
-
-1. **弱信号优先保留**：异常拼写、局部命名、状态词、长度差异、论文图注都可能是关键。
-2. **证据与推理分离**：每条结论都要区分 source evidence、derived inference、uncertainty。
-3. **模板按用途分类**：exact/global scaffold、state auxiliary、local motif、remote analog 必须分开。
-4. **科学公开信息边界**：只检索公开科研资料、结构数据库、论文与补充材料；不做个人隐私画像。
-5. **可并发、可复核、可回归测试**：每个 target 的发现过程应能保存为 JSON 与 Markdown。
-
-## 文件结构
-
-```text
-casp_template_finder_skill_pack/
-├── README.md
-├── AGENTS.md
-├── docs/
-│   ├── DISCUSSION_SUMMARY.md
-│   ├── ETHICS_AND_SCOPE.md
-│   └── CHECKLIST_FULL.md
-├── framework/
-│   ├── FRAMEWORK_DESIGN.md
-│   ├── DATA_MODEL.md
-│   ├── SCORING_RUBRIC.md
-│   └── ROADMAP.md
-├── skill/
-│   ├── SKILL.md
-│   ├── checklists/
-│   ├── prompts/
-│   └── schemas/
-├── examples/
-│   ├── R2334_TaitIntron/
-│   ├── R2336_Pli_precat/
-│   ├── R2337s0_Pli_postcat/
-│   └── R2350_C7_2/
-├── templates/
-│   ├── target_profile_template.yaml
-│   ├── final_report_template.md
-│   └── ranked_templates_template.json
-├── configs/
-│   └── scoring.yaml
-└── scripts/
-    ├── query_generator.py
-    └── template_scorer.py
-```
-
-## 快速使用
-
-### 给 Codex agent 的指令
-
-```text
-Use skill/SKILL.md.
-For the provided CASP target, run the full checklist.
-Spawn subagents for metadata, sequence, structure, literature, secondary structure, biological rationale, ranking, and report synthesis.
-Return JSON evidence plus a concise Markdown report.
-```
-
-### 本地脚本原型
+整个仓库是一个 Skill，唯一入口为根目录 [SKILL.md](SKILL.md)。安装时保留整个仓库，不能只复制 `skill/` 子目录。
 
 ```bash
-python3 -m pip install PyYAML
-python3 scripts/query_generator.py examples/R2350_C7_2/R2350_target.yaml
-python3 scripts/template_scorer.py examples/R2350_C7_2/R2350_candidates.json
+git clone https://github.com/OOAAHH/casp_template_finder_skill_pack.git ~/.codex/skills/casp-template-finder
+cd ~/.codex/skills/casp-template-finder
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-## 包含的示例
+也可直接在已有 checkout 中使用，无须重复克隆。要求 Python 3.10+；依赖是 PyYAML、jsonschema 及其传递依赖。
 
-- **R2334 / TaitIntron RNP**：异常拼写 `Thermoanerobacter`、Ta.it.I1、Robart Lab、group IIC intron RNP。
-- **R2336 / P.li Group IIB intron precat**：precat / pre-2s 状态、6CHR、paired target R2337s0。
-- **R2337s0 / P.li Group IIB intron postcat**：postcat lariat、4R0D / 6CIH exact-like template。
-- **R2350 / Tetrahymena C7.2 mutant**：局部命名线索 C7.2、7EZ0/7EZ2/7XD6、C7.2 motif biology。
+给 agent 的指令：
 
-## 版本
+```text
+读取本仓库根目录 SKILL.md。
+对我提供的 CASP target 按单代理流程完成公开证据检索和模板评估。
+把五项结果保存到我指定的目标目录，并运行校验。
+```
 
-v0.1 — distilled from exploratory CASP17 target template-finding discussions.
+在线工作需要环境提供网页检索与文件获取能力；比对结论需要实际的比对工具或已有证据。本包不自带数据库检索服务。只有缓存资料时，可以做明确标注的离线回放。Maigret 及其外部适配脚本不属于必需依赖。
+
+## 输入与输出
+
+按 [输入模板](templates/target_profile_template.yaml) 填写 target ID、分子类型、长度、名称、物种、方法及序列。`sequence` 仅放残基，不含 FASTA 标题、gap 或链分隔符；多链分别准备输入，并在报告说明组装关系。文本元数据未知时填 `unknown`，序列和长度必须一致。
+
+固定输出五项：
+
+- `target_profile.json`
+- `evidence_table.json`：证据条目的 JSON 数组
+- `ranked_templates.json`：允许空候选列表，须在报告说明负结果与不确定性
+- `modeling_constraints.md`
+- `final_report.md`
+
+Schema 位于 [skill/schemas/](skill/schemas/)，报告模板位于 [templates/](templates/)。区分直接证据、推导、假设与负结果；模板按全局骨架、状态辅助、局部 motif 等用途分类。只使用公开科研信息。
+
+## 本地脚本
+
+从仓库根目录、已激活的虚拟环境运行：
+
+```bash
+python scripts/validate_artifacts.py --target examples/R2350_C7_2/R2350_target.yaml
+python scripts/query_generator.py examples/R2350_C7_2/R2350_target.yaml
+python scripts/template_scorer.py examples/R2350_C7_2/R2350_candidates.json
+python scripts/validate_artifacts.py --outputs examples/R2350_C7_2/outputs
+python scripts/validate_artifacts.py --outputs examples/R2345_R10C03/outputs
+python -m unittest discover -s tests -v
+```
+
+- `query_generator.py` 生成 query 草稿，包括配对 target；不执行联网搜索。
+- `template_scorer.py` 保留历史名称，只按已有 confidence 排序显示，保留给定 tier/role；不计算证据得分，也不读取 `configs/scoring.yaml`。
+- `validate_artifacts.py` 检查输入/输出 Schema、序列长度与字符、输出 target ID 一致性和五项非空文件。退出码 0 表示通过，1 表示数据错误，2 表示命令用法错误。它不证明科学结论或检索完整性。
+
+## 示例与参考
+
+- [R2350 / C7.2](examples/R2350_C7_2/outputs/final_report.md)：全局骨架与局部 motif 重建分开。
+- [R2345 / R10C03](examples/R2345_R10C03/outputs/final_report.md)：只有来源假设时保留空排名。
+- [R2334](examples/R2334_TaitIntron/R2334_summary.md)、[R2336](examples/R2336_Pli_precat/R2336_summary.md)、[R2337s0](examples/R2337s0_Pli_postcat/R2337s0_summary.md)：历史方法总结。
+- [检查清单](skill/checklists/)、[评分准则](framework/SCORING_RUBRIC.md)、[整合设计](docs/CODEX_SKILL_WORKFLOW_INTEGRATION_DESIGN.md)。
+
+R2350、R2345 的五文件样例是已有证据的离线回放，用于检查交付格式和判断边界，不代表本次重新检索。未来 CLI、数据库适配器等设计见 `framework/`，尚未实现。

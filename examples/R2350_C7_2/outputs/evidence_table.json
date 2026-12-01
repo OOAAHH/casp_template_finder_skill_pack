@@ -1,0 +1,35 @@
+[
+  {
+    "evidence_id": "R2350-E1",
+    "target_id": "R2350",
+    "type": "inference",
+    "source": "examples/R2350_C7_2/R2350_candidates.json",
+    "source_url": "https://www.rcsb.org/structure/7EZ0",
+    "claim": "The saved example ranks 7EZ0 as global scaffold and retains the C7.2 remodeling caveat.",
+    "evidence_strength": "derived_inference",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  },
+  {
+    "evidence_id": "R2350-E2",
+    "target_id": "R2350",
+    "type": "inference",
+    "source": "examples/R2350_C7_2/R2350_summary.md",
+    "source_url": null,
+    "claim": "C7.2 is treated as a local motif label; the saved strategy separates scaffold reuse from local receptor remodeling.",
+    "evidence_strength": "derived_inference",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  },
+  {
+    "evidence_id": "R2350-E3",
+    "target_id": "R2350",
+    "type": "negative_finding",
+    "source": "examples/R2350_C7_2/R2350_candidates.json",
+    "source_url": "https://www.rcsb.org/structure/7XD6",
+    "claim": "The saved 7XD6 candidate is wild-type without the C7.2 mutation and has different exon/length composition.",
+    "evidence_strength": "negative_finding",
+    "retrieved_at": null,
+    "notes": "Offline replay of saved evidence; no fresh retrieval or independent verification in this release."
+  }
+]

@@ -38,9 +38,9 @@ The final synthesis must produce:
 - `modeling_constraints.md`
 - `final_report.md`
 
-## Concurrency pattern
+## Execution pattern
 
-Use the following subagents when a target is nontrivial:
+Use the repository-root `SKILL.md` as the entry point. Default to one agent executing the stages sequentially. If the user explicitly requests delegation and subagents are available, use these specialist roles as needed:
 
 1. Metadata Agent
 2. Sequence Agent
@@ -50,6 +50,8 @@ Use the following subagents when a target is nontrivial:
 6. Biological Rationale Agent
 7. Ranker Agent
 8. Report Agent
+
+An empty ranking is valid when no usable template is supported. Maigret is optional and is not bundled. Label work using saved sources as offline replay; record unavailable checks instead of claiming they ran.
 
 ## Safety and scope
 
