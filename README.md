@@ -59,6 +59,8 @@ python -m unittest discover -s tests -v
 
 ## 示例与参考
 
+更多 CASP17 案例与检索证据见配套结果仓库 [casp_target_maigret](https://github.com/OOAAHH/casp_target_maigret)，其中保存了候选模板、序列比较、文献溯源、建模约束和检索负结果。未找到精确模板的案例也保留了有价值的线索、排除依据和待解决问题，可从该仓库 README 按 target 或科研问题导航。
+
 - [R2350 / C7.2](examples/R2350_C7_2/outputs/final_report.md)：全局骨架与局部 motif 重建分开。
 - [R2345 / R10C03](examples/R2345_R10C03/outputs/final_report.md)：只有来源假设时保留空排名。
 - [R2334](examples/R2334_TaitIntron/R2334_summary.md)、[R2336](examples/R2336_Pli_precat/R2336_summary.md)、[R2337s0](examples/R2337s0_Pli_postcat/R2337s0_summary.md)：历史方法总结。
